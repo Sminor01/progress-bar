@@ -1,5 +1,5 @@
 export class Progress {
-    constructor(container, option = {}) {
+    constructor(container, options = {}) {
         if (!container) {
             throw new Error('Progress: container element is required')
         }
@@ -16,40 +16,39 @@ export class Progress {
 
         this._render();
 
-        if (option.value !== undefined) this.setValue(option.value);
-        if (option.animated !== undefined) this.setAnimated(option.animated);
-        if (option.hidden !== undefined) this.setHidden(option.hidden);
+        if (options.value !== undefined) this.setValue(options.value);
+        if (options.animated !== undefined) this.setAnimated(options.animated);
+        if (options.hidden !== undefined) this.setHidden(options.hidden);
     }
 
     _render() {
         this.root = document.createElement('div')
         this.root.className = 'progress';
 
-        this.root.innerHTML = `
-            <div class="progress__wrapper">
-                <svg class="progress__svg" viewBox = "0 0 120 120" width = "120" height = "120">
-                    
-                    <circle 
-                        class="progress__track"
-                        cx="60"
-                        cy="60"
-                        r="${this.radius}"
-                    />
-
-                    <circle
-                        class="progress__bar"
-                        cx="60"
-                        cy="60"
-                        r="${this.radius}"
-                        stroke-dasharray="${this.circumference}"
-                        stroke-dashoffset="${this.circumference}"
-                    />
-            </div>
-        `;
+    this.root.innerHTML =
+    `
+    <div class="progress__wrapper">
+        <svg class="progress__svg" viewBox="0 0 120 120" width="120" height="120">
+            <circle
+                class="progress__track"
+                cx="60"
+                cy="60"
+                r="${this.radius}"
+            />
+            <circle
+                class="progress__bar"
+                cx="60"
+                cy="60"
+                r="${this.radius}"
+                stroke-dasharray="${this.circumference}"
+                stroke-dashoffset="${this.circumference}"
+            />
+        </svg>
+    </div>
+    `;
 
         this.barElement = this.root.querySelector('.progress__bar');
         this.container.appendChild(this.root);
-
     }
 
     setValue(value) {
@@ -58,7 +57,7 @@ export class Progress {
         this.state.value = clamped;
 
         const offset = this.circumference - (clamped / 100) * this.circumference;
-        this.barElement.computedStyleMap.strokeDashoffset = offset;
+        this.barElement.style.strokeDashoffset = offset;
     }
 
     setAnimated(isAnimated) {
